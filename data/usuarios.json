@@ -1,0 +1,6 @@
+[
+  {"id": 1, "usuario": "tecnico1", "password": "ice2024", "nombre": "Juan Perez", "rol": "Tecnico Instalador", "materialesAsignados": [1, 2, 3, 4, 5, 6, 7, 8, 13, 14]},
+  {"id": 2, "usuario": "tecnico2", "password": "kolbi2024", "nombre": "Maria Gonzalez", "rol": "Tecnico Instalador", "materialesAsignados": [1, 2, 4, 5, 9, 10, 11, 12, 15, 16]},
+  {"id": 3, "usuario": "supervisor", "password": "ice2024admin", "nombre": "Carlos Rodriguez", "rol": "Supervisor", "materialesAsignados": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]},
+  {"id": 4, "usuario": "tecnico3", "password": "fibra2024", "nombre": "Ana Martinez", "rol": "Tecnico Instalador", "materialesAsignados": [3, 5, 6, 8, 10, 11, 13, 17, 18, 19]}
+]

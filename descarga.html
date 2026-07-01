@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Descarga de Materiales - Sistema de Inventario ICE/Kolbi">
+  <title>Descarga Materiales | ICE Inventario</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="header__container">
+      <div class="header__brand">
+        <a href="descarga.html" class="header__brand-link">
+          <img src="assets/logo-ice.png" alt="ICE" class="header__logo header__logo--ice" width="112" height="50">
+          <img src="assets/logo-kolbi.png" alt="Kolbi" class="header__logo header__logo--kolbi" width="88" height="28">
+        </a>
+        <h1 class="header__title">Inventario</h1>
+      </div>
+      <nav class="header__nav" id="mainNav" aria-label="Navegacion principal" hidden>
+        <ul class="header__nav-list">
+          <li><a href="descarga.html" class="header__nav-link header__nav-link--active" data-page="descarga" aria-current="page">Descarga</a></li>
+          <li><a href="inventario.html" class="header__nav-link" data-page="inventario">Inventario</a></li>
+          <li><a href="inventario.html#historial" class="header__nav-link" data-page="historial">Historial</a></li>
+        </ul>
+        <div class="header__user" id="userInfo" hidden>
+          <span class="header__user-badge" id="userBadge" aria-label="Usuario logueado"></span>
+          <span class="header__user-name" id="userName"></span>
+          <button class="header__logout-btn" id="logoutBtn" aria-label="Cerrar sesion">Salir</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero__content">
+          <div class="page-hero__icon page-hero__icon--primary">
+            <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="7 10 12 15 17 10" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="15" x2="12" y2="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <div>
+            <h2 class="page-hero__title">Descarga de Materiales</h2>
+            <p class="page-hero__subtitle">Registra los materiales que retiraras para tu trabajo en campo</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="descarga-form-section" aria-labelledby="form-title">
+      <div class="container">
+        <fieldset class="form-fieldset" id="descargaFieldset">
+          <legend class="form-fieldset__legend" id="form-title">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" fill="none" stroke="currentColor" stroke-width="2"/><line x1="5" y1="12" x2="19" y2="12" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            Nueva Linea de Descarga
+          </legend>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="materialSelect" class="form-label">Material <span class="required" aria-hidden="true">*</span></label>
+              <div class="select-wrapper">
+                <select id="materialSelect" name="material" class="form-select" required aria-describedby="material-error">
+                  <option value="">Seleccione un material...</option>
+                </select>
+                <svg class="select-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <span class="form-error" id="material-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="cantidadInput" class="form-label">Cantidad <span class="required" aria-hidden="true">*</span></label>
+              <input type="number" id="cantidadInput" name="cantidad" class="form-input" min="1" step="1" inputmode="numeric" pattern="[0-9]*" required aria-describedby="cantidad-error" placeholder="Ej: 10">
+              <span class="form-error" id="cantidad-error" aria-live="polite"></span>
+              <p class="form-hint">Solo numeros enteros positivos</p>
+            </div>
+
+            <div class="form-group">
+              <label for="unidadSelect" class="form-label">Unidad <span class="required" aria-hidden="true">*</span></label>
+              <div class="select-wrapper">
+                <select id="unidadSelect" name="unidad" class="form-select" required aria-describedby="unidad-error">
+                  <option value="">Seleccione...</option>
+                  <option value="unidades">Unidades</option>
+                  <option value="metros">Metros</option>
+                </select>
+                <svg class="select-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <span class="form-error" id="unidad-error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-actions form-actions--fieldset">
+            <button type="button" class="btn btn--primary" id="btnGuardar" aria-label="Guardar linea de descarga">
+              <svg class="btn__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="17 21 17 13 7 13 7 21" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="7 3 7 8 15 8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              Guardar
+            </button>
+            <button type="button" class="btn btn--secondary" id="btnCancelar" aria-label="Cancelar y limpiar formulario">
+              <svg class="btn__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><polyline points="3 6 5 6 21 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              Limpiar
+            </button>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="preview-section" aria-labelledby="preview-title">
+      <div class="container">
+        <div class="section-header">
+          <h3 id="preview-title" class="section__title">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            Vista Previa
+          </h3>
+          <span class="preview__count" id="previewCount" aria-live="polite">0 items</span>
+        </div>
+
+        <div class="preview-list" id="previewList" role="list" aria-label="Materiales a descargar">
+          <div class="preview-empty" id="previewEmpty">
+            <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="12" y="16" width="40" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="2" opacity="0.3"/><path d="M32 8L32 44" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" opacity="0.3"/><circle cx="32" cy="52" r="4" fill="none" stroke="currentColor" stroke-width="2" opacity="0.3"/></svg>
+            <p>Sin materiales agregados</p>
+            <span>Usa el formulario superior para agregar items</span>
+          </div>
+        </div>
+
+        <div class="preview-summary" id="previewSummary" hidden>
+          <div class="summary-card">
+            <span class="summary-card__label">Lineas</span>
+            <strong class="summary-card__value" id="summaryLineas">0</strong>
+          </div>
+          <div class="summary-card">
+            <span class="summary-card__label">Unidades</span>
+            <strong class="summary-card__value summary-card__value--primary" id="summaryUnidades">0</strong>
+          </div>
+          <div class="summary-card">
+            <span class="summary-card__label">Metros</span>
+            <strong class="summary-card__value summary-card__value--secondary" id="summaryMetros">0</strong>
+          </div>
+        </div>
+
+        <div class="form-actions form-actions--confirm" id="confirmActions" hidden>
+          <button type="button" class="btn btn--secondary" id="btnLimpiarTodo" aria-label="Limpiar toda la descarga">
+            <svg class="btn__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><polyline points="3 6 5 6 21 6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            Limpiar Todo
+          </button>
+          <button type="button" class="btn btn--success btn--lg" id="btnConfirmar" aria-label="Confirmar y guardar descarga definitiva">
+            <svg class="btn__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><polyline points="20 6 9 17 4 12" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            Confirmar Descarga
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p class="footer__text">Sistema de Inventario ICE/Kolbi</p>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/descarga.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Inventario y Historial - Sistema de Inventario ICE/Kolbi">
+  <title>Inventario & Historial | ICE Inventario</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="header__container">
+      <div class="header__brand">
+        <a href="descarga.html" class="header__brand-link">
+          <img src="assets/logo-ice.png" alt="ICE" class="header__logo header__logo--ice" width="112" height="50">
+          <img src="assets/logo-kolbi.png" alt="Kolbi" class="header__logo header__logo--kolbi" width="88" height="28">
+        </a>
+        <h1 class="header__title">Inventario</h1>
+      </div>
+      <nav class="header__nav" id="mainNav" aria-label="Navegacion principal" hidden>
+        <ul class="header__nav-list">
+          <li><a href="descarga.html" class="header__nav-link" data-page="descarga">Descarga</a></li>
+          <li><a href="inventario.html" class="header__nav-link header__nav-link--active" data-page="inventario" aria-current="page">Inventario</a></li>
+          <li><a href="inventario.html#historial" class="header__nav-link" data-page="historial">Historial</a></li>
+        </ul>
+        <div class="header__user" id="userInfo" hidden>
+          <span class="header__user-badge" id="userBadge" aria-label="Usuario logueado"></span>
+          <span class="header__user-name" id="userName"></span>
+          <button class="header__logout-btn" id="logoutBtn" aria-label="Cerrar sesion">Salir</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+    <!-- TAB INVENTARIO -->
+    <section class="tab-panel" id="tab-inventario" role="tabpanel" aria-labelledby="tab-inventario-btn">
+      <section class="page-hero">
+        <div class="container">
+          <div class="page-hero__content">
+            <div class="page-hero__icon page-hero__icon--secondary">
+              <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 21V9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <div>
+              <h2 class="page-hero__title">Mi Inventario Asignado</h2>
+              <p class="page-hero__subtitle">Materiales con stock disponible asignados a tu usuario</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="inventario-search" aria-labelledby="search-title">
+        <div class="container">
+          <div class="search-wrapper">
+            <label for="searchInput" class="visually-hidden" id="search-title">Buscar material por codigo o nombre</label>
+            <div class="search-input-wrapper">
+              <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><line x1="21" y1="21" x2="16.65" y2="16.65" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <input type="search" id="searchInput" class="form-input search-input" placeholder="Buscar por codigo o nombre..." aria-describedby="search-hint" autocomplete="off">
+            </div>
+            <span class="form-hint" id="search-hint">Escribe para filtrar en tiempo real</span>
+          </div>
+          <div class="search-results-info" id="searchResultsInfo" aria-live="polite" hidden>
+            <span id="resultsCount">0</span> de <span id="totalCount">0</span> materiales
+          </div>
+        </div>
+      </section>
+
+      <section class="inventario-grid-section" aria-labelledby="grid-title">
+        <div class="container">
+          <div class="grid-header">
+            <h3 id="grid-title" class="section__title">Materiales Disponibles</h3>
+            <div class="grid-stats" id="gridStats" aria-live="polite">
+              <span class="stat stat--total" id="statTotal">Total: 0</span>
+              <span class="stat stat--low" id="statLow" hidden>Stock bajo: 0</span>
+              <span class="stat stat--critical" id="statCritical" hidden>Critico: 0</span>
+            </div>
+          </div>
+
+          <div class="inventario-grid" id="inventarioGrid" role="list" aria-label="Lista de materiales en inventario">
+            <div class="inventario-empty" id="inventarioEmpty">
+              <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="12" y="8" width="40" height="48" rx="4" fill="none" stroke="currentColor" stroke-width="2" opacity="0.3"/><circle cx="32" cy="32" r="8" fill="none" stroke="currentColor" stroke-width="2" opacity="0.3"/><path d="M24 56v-8h16v8" fill="none" stroke="currentColor" stroke-width="2" opacity="0.3"/></svg>
+              <p>No se encontraron materiales</p>
+              <span id="emptyMessage">Intenta con otra busqueda</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- TAB HISTORIAL -->
+    <section class="tab-panel" id="tab-historial" role="tabpanel" aria-labelledby="tab-historial-btn">
+      <section class="page-hero">
+        <div class="container">
+          <div class="page-hero__content">
+            <div class="page-hero__icon page-hero__icon--primary">
+              <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" fill="none" stroke="currentColor" stroke-width="2"/><line x1="8" y1="2" x2="8" y2="6" fill="none" stroke="currentColor" stroke-width="2"/><line x1="3" y1="10" x2="21" y2="10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <div>
+              <h2 class="page-hero__title">Historial de Trabajos</h2>
+              <p class="page-hero__subtitle">Descargas confirmadas ordenadas por fecha</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="historial-filters" aria-labelledby="filter-title">
+        <div class="container">
+          <fieldset class="filter-fieldset">
+            <legend class="filter-fieldset__legend" id="filter-title">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              Filtrar por Rango de Fechas
+            </legend>
+            <div class="filter-grid">
+              <div class="form-group">
+                <label for="fechaInicio" class="form-label">Fecha Inicio</label>
+                <input type="date" id="fechaInicio" name="fechaInicio" class="form-input" aria-describedby="fechaInicio-hint">
+                <span class="form-hint" id="fechaInicio-hint">Inclusiva</span>
+              </div>
+              <div class="form-group">
+                <label for="fechaFin" class="form-label">Fecha Fin</label>
+                <input type="date" id="fechaFin" name="fechaFin" class="form-input" aria-describedby="fechaFin-hint">
+                <span class="form-hint" id="fechaFin-hint">Inclusiva</span>
+              </div>
+              <div class="form-group form-group--actions">
+                <button type="button" class="btn btn--primary" id="btnFiltrarHistorial" aria-label="Aplicar filtro de fechas">
+                  <svg class="btn__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                  Buscar
+                </button>
+                <button type="button" class="btn btn--secondary" id="btnLimpiarFiltro" aria-label="Limpiar filtro de fechas">
+                  <svg class="btn__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" fill="none" stroke="currentColor" stroke-width="2"/><line x1="6" y1="6" x2="18" y2="18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                  Limpiar
+                </button>
+                <button type="button" class="btn btn--success" id="btnDescargarPDF" aria-label="Descargar historial filtrado en PDF">
+                  <svg class="btn__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="7 10 12 15 17 10" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="15" x2="12" y2="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                  PDF
+                </button>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="historial-list-section" aria-labelledby="historial-title">
+        <div class="container">
+          <h3 id="historial-title" class="section__title">Trabajos Realizados</h3>
+          <div class="historial-list" id="historialList" role="list" aria-label="Lista de trabajos historicos">
+            <div class="historial-empty" id="historialEmpty">
+              <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="10" y="6" width="44" height="52" rx="4" fill="none" stroke="currentColor" stroke-width="2" opacity="0.3"/><circle cx="32" cy="28" r="10" fill="none" stroke="currentColor" stroke-width="2" opacity="0.3"/><path d="M22 50l6-6 8 8 8-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"/></svg>
+              <p>No hay trabajos registrados</p>
+              <span>Los trabajos confirmados apareceran aqui</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p class="footer__text">Sistema de Inventario ICE/Kolbi</p>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog class="modal" id="confirmModal" aria-labelledby="modal-title">
+    <div class="modal__content">
+      <h3 id="modal-title" class="modal__title"></h3>
+      <p class="modal__text" id="modal-text"></p>
+      <div class="modal__actions">
+        <button class="btn btn--secondary" id="modalCancel">Cancelar</button>
+        <button class="btn btn--danger" id="modalConfirm">Confirmar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/inventario.js"></script>
+</body>
+</html>
